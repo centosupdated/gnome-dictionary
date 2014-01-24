@@ -3,7 +3,7 @@
 Summary: A dictionary application for GNOME
 Name:    gnome-dictionary
 Version: 3.8.0
-Release: 1%{?dist}
+Release: 4%{?dist}
 License: GPLv3+ and LGPLv2+ and GFDL
 Group:   Applications/Text
 #VCS: git:git://git.gnome.org/gnome-dictionary
@@ -76,6 +76,16 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.0-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.0-3
+- Mass rebuild 2013-12-27
+
+* Tue Dec 3 2013 Alexander Larsson <alexl@redhat.com> - 3.8.0-2
+- Rebuild to fix s390x intermittent issue
+  Resolves: rhbz#1017314
+
 * Mon Jul 22 2013 Matthias Clasen <mclasen@redhat.com> - 3.8.0-1
 - Update to 3.8.0
 - Translation updates
