@@ -2,19 +2,17 @@
 
 Summary: A dictionary application for GNOME
 Name:    gnome-dictionary
-Version: 3.8.0
-Release: 4%{?dist}
+Version: 3.14.2
+Release: 1%{?dist}
 License: GPLv3+ and LGPLv2+ and GFDL
 Group:   Applications/Text
 #VCS: git:git://git.gnome.org/gnome-dictionary
-Source:  http://download.gnome.org/sources/gnome-dictionary/3.8/gnome-dictionary-%{version}.tar.xz
-
+Source:  http://download.gnome.org/sources/gnome-dictionary/3.14/gnome-dictionary-%{version}.tar.xz
 URL:     http://www.gnome.org/
 
 BuildRequires: gtk3-devel
 BuildRequires: intltool
 BuildRequires: itstool
-BuildRequires: scrollkeeper
 BuildRequires: desktop-file-utils
 BuildRequires: docbook-dtds
 
@@ -28,7 +26,7 @@ gnome-dictionary lets you look up words in dictionary sources.
 %package devel
 Summary: Development files for using libgdict
 Group: Development/Libraries
-Requires: %{name} = %{version}-%{release}
+Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 gnome-dictionary-devel contains header files and others that
@@ -62,6 +60,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %doc NEWS AUTHORS README COPYING COPYING.libs COPYING.docs
 %{_bindir}/gnome-dictionary
 %{_datadir}/applications/gnome-dictionary.desktop
+%{_datadir}/appdata/gnome-dictionary.appdata.xml
 %{_datadir}/gdict-1.0
 %{_datadir}/glib-2.0/schemas/org.gnome.dictionary.gschema.xml
 %{_datadir}/gnome-dictionary
@@ -76,6 +75,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 
 
 %changelog
+* Thu Mar 19 2015 Richard Hughes <rhughes@redhat.com> - 3.14.2-1
+- Update to 3.14.2
+- Resolves: #1174558
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.0-4
 - Mass rebuild 2014-01-24
 
